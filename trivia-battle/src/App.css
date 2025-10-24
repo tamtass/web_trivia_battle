@@ -1,0 +1,282 @@
+.App {
+  text-align: center;
+  min-height: 100vh;
+  background-color: #2a2a2a;
+  color: #e0e0e0;
+}
+
+.App-header {
+  background-color: #1a1a1a;
+  padding: 20px;
+  color: #98d8a6;
+}
+
+.App-header h1 {
+  margin: 0;
+}
+
+.game-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.game-setup {
+  background: #333333;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.category-select,
+.difficulty-select {
+  margin-bottom: 1.5rem;
+}
+
+.category-select label,
+.difficulty-select label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: #98d8a6;
+}
+
+select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #444;
+  border-radius: 4px;
+  font-size: 1rem;
+  background-color: #2a2a2a;
+  color: #e0e0e0;
+}
+
+.question-card {
+  background: #333333;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  margin-top: 1rem;
+}
+
+.question-card h2 {
+  color: #98d8a6;
+  margin-bottom: 1.5rem;
+}
+
+.answers {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  grid-template-areas:
+    "answer-1 answer-2"
+    "answer-3 answer-4";
+  grid-template-columns: 1fr 1fr;
+}
+
+.answer-button {
+  position: relative;
+  padding: 1rem;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: #2a2a2a;
+  color: #e0e0e0;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  box-shadow: 0 0 0 2px #444;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.answer-button:hover:not(.correct):not(.incorrect) {
+  background: #3a3a3a;
+  box-shadow: 0 0 0 2px #98d8a6;
+}
+
+.answer-button.correct {
+  background-color: #2e5a32;
+  box-shadow: 0 0 0 2px #4caf50;
+  color: #e0e0e0;
+}
+
+.answer-button.incorrect {
+  background-color: #5a2e2e;
+  box-shadow: 0 0 0 2px #f44336;
+  color: #e0e0e0;
+}
+
+.answer-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.next-button {
+  padding: 0.75rem 2rem;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  background-color: #98d8a6;
+  color: #1a1a1a;
+  margin-top: 1rem;
+}
+
+.next-button:hover {
+  background-color: #7ac889;
+}
+
+.next-button:disabled {
+  background-color: #555;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.question-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #98d8a6;
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.question-meta .points {
+  font-weight: bold;
+  color: #98d8a6;
+}
+
+.score-display {
+  background: #333333;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1rem;
+}
+
+.score-display h3 {
+  margin: 0;
+  color: #98d8a6;
+}
+
+.game-controls {
+  margin-top: 1.5rem;
+}
+
+.start-button,
+.reset-button {
+  padding: 0.75rem 2rem;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.start-button {
+  background-color: #98d8a6;
+  color: #1a1a1a;
+}
+
+.start-button:hover {
+  background-color: #7ac889;
+}
+
+.reset-button {
+  background-color: #444;
+  color: #e0e0e0;
+}
+
+.reset-button:hover {
+  background-color: #555;
+}
+
+.game-over {
+  background: #333333;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.game-over h2 {
+  color: #98d8a6;
+  margin-bottom: 1rem;
+}
+
+.leaderboard {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #333333;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  min-width: 200px;
+}
+
+.leaderboard h3 {
+  color: #98d8a6;
+  margin: 0 0 1rem 0;
+  text-align: center;
+}
+
+.leaderboard-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.leaderboard-entry {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+  color: #e0e0e0;
+}
+
+.name-input-container {
+  margin: 1rem 0;
+}
+
+.name-input-container input {
+  padding: 0.5rem;
+  border: 2px solid #444;
+  border-radius: 4px;
+  background: #2a2a2a;
+  color: #e0e0e0;
+  margin-right: 0.5rem;
+}
+
+.name-input-container button {
+  padding: 0.5rem 1rem;
+  background: #98d8a6;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.name-input-container button:hover {
+  background: #7ac889;
+}
+
+@media (max-width: 600px) {
+  .game-container {
+    margin: 1rem auto;
+  }
+
+  .question-card {
+    padding: 1rem;
+  }
+
+  .answer-button {
+    padding: 0.75rem;
+  }
+}
